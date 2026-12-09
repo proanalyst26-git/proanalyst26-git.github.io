@@ -1,0 +1,54 @@
+{
+  "posts": [
+    {
+      "id": "promo-depth-vs-frequency",
+      "kind": "pdf",
+      "title": "Promotion depth vs frequency",
+      "topic": "Econometrics",
+      "blurb": "A working note on separating event lift, the post-deal dip and reference-price erosion.",
+      "date": "2026-11-20",
+      "pages": 3,
+      "sample": true
+    },
+    {
+      "id": "price-is-a-promise",
+      "kind": "essay",
+      "title": "Price is a promise",
+      "topic": "Pricing",
+      "blurb": "A price is not a number you set. It is a statement about who you serve and what they can count on.",
+      "date": "2026-10-02",
+      "words": 218,
+      "sample": true
+    },
+    {
+      "id": "elasticity-is-a-habit",
+      "kind": "essay",
+      "title": "Elasticity is a habit, not a number",
+      "topic": "Econometrics",
+      "blurb": "We estimate one coefficient and treat it as a law of nature. Shoppers are more interesting than that.",
+      "date": "2026-11-14",
+      "words": 184,
+      "sample": true
+    },
+    {
+      "id": "build-the-boring-loop",
+      "kind": "essay",
+      "title": "Build the boring loop first",
+      "topic": "Building",
+      "blurb": "With new technology, the demo is easy. The business is the dull loop that runs every day without you.",
+      "date": "2026-08-21",
+      "words": 159,
+      "sample": true
+    },
+    {
+      "id": "small-bets-long-horizons",
+      "kind": "essay",
+      "title": "Small bets, long horizons",
+      "topic": "Building",
+      "blurb": "Choosing projects that are cheap to start and worth keeping for a decade.",
+      "date": "2026-11-30",
+      "words": 90,
+      "sample": true
+    }
+  ]
+}
