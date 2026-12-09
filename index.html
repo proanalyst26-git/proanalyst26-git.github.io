@@ -24,11 +24,10 @@
    COLOUR warm paper ground, ink near-black, topic papers (butter, peach, sage, sky, lilac, rose), coral accent
    TYPE Newsreader for titles and reading (Georgia fallback), system sans for labels and controls
    LAYOUT centred masthead and topic chips, then a 2 to 3 column grid of cards; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#151411);--card:light-dark(#ffffff,#211f1b);--ink:light-dark(#1b1a17,#ece8df);--mute:light-dark(#6b675f,#a19b8f);--line:light-dark(#e6e1d6,#2d2a24);--acc:light-dark(#d4492e,#ff7d5e);--soft:light-dark(#efebe2,#1c1a17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#1b1a17;--mute:#5f6368;--line:#e3e6ea;--grid:#f0f2f5;--acc:#d4492e;--soft:#f3f4f6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
 .serif{font-family:Newsreader,"Iowan Old Style",Charter,Georgia,serif}
@@ -197,6 +196,10 @@ button,input,textarea,select{font:inherit;color:inherit}
         <div class="fld"><label for="fTitle">Title</label><input id="fTitle" required maxlength="140"></div>
         <div class="fld"><label for="fTopic">Topic</label><input id="fTopic" list="topicList" maxlength="40" placeholder="Pricing"><datalist id="topicList"></datalist></div>
       </div>
+      <div class="row2">
+        <div class="fld"><label for="fAuthor">Author</label><input id="fAuthor" maxlength="80" placeholder="George Mack"></div>
+        <div class="fld"><label for="fSource">Original link</label><input id="fSource" type="url" maxlength="400" placeholder="https://…"></div>
+      </div>
       <div class="fld"><label for="fBlurb">One-line summary</label><input id="fBlurb" maxlength="220" placeholder="What a reader gets from this, in a sentence"></div>
       <div id="essayFields">
         <div class="fld"><label for="fBody">Essay</label><textarea id="fBody" placeholder="Write in Markdown. ## for headings, **bold**, *italic*, > for a quote, - for lists, [text](https://link)"></textarea></div>
@@ -270,7 +273,7 @@ function md(src){
 const safeId=s=>/^[a-z0-9-]{1,80}$/.test(String(s||''));
 function norm(p){
   return{id:String(p.id),kind:p.kind==='pdf'?'pdf':'essay',title:String(p.title||'Untitled'),topic:String(p.topic||'Notes'),blurb:String(p.blurb||''),
-    date:String(p.date||''),sample:!!p.sample,pages:Number(p.pages)||0,words:Number(p.words)||0};
+    date:String(p.date||''),sample:!!p.sample,author:String(p.author||''),source:/^https?:\/\//i.test(String(p.source||''))?String(p.source):'',pages:Number(p.pages)||0,words:Number(p.words)||0};
 }
 const files=p=>({md:'content/essays/'+p.id+'.md',pdf:'pdfs/'+p.id+'.pdf',jpg:'thumbs/'+p.id+'.jpg'});
 const sorted=()=>S.posts.slice().sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
@@ -286,8 +289,8 @@ function art(p){
 function card(p){
   const[c,d]=col(p.topic);
   const cover=p.kind==='pdf'?`<img src="${esc(files(p).jpg)}" alt="" loading="lazy" onerror="this.remove()">`:art(p);
-  const meta=p.kind==='pdf'?`<b>PDF</b> · ${p.pages?p.pages+' pages':'paper'}`:`<b>Essay</b> · ${mins(p)}`;
-  return`<li><a class="card" href="#${esc(p.id)}" style="--c:${c};--d:${d}"><div class="sheet"></div><div class="cover">${cover}</div><div class="front"><span class="tp"><i></i>${esc(p.topic)}${p.sample?'<span class="smp">Sample</span>':''}</span><h3>${esc(p.title)}</h3><p class="bl">${esc(p.blurb)}</p><span class="ft">${meta} · ${fmt(p.date)}</span></div></a></li>`;
+  const kd=p.kind==='pdf'?`PDF · ${p.pages?p.pages+' pages':'paper'}`:`Essay · ${mins(p)}`,meta=p.author?`<b>${esc(p.author)}</b> · ${kd}`:`<b>${kd.split(' · ')[0]}</b> · ${kd.split(' · ')[1]} · ${fmt(p.date)}`;
+  return`<li><a class="card" href="#${esc(p.id)}" style="--c:${c};--d:${d}"><div class="sheet"></div><div class="cover">${cover}</div><div class="front"><span class="tp"><i></i>${esc(p.topic)}${p.sample?'<span class="smp">Sample</span>':''}</span><h3>${esc(p.title)}</h3><p class="bl">${esc(p.blurb)}</p><span class="ft">${meta}</span></div></a></li>`;
 }
 function render(){
   const topics=[...new Set(sorted().map(p=>p.topic))];
@@ -295,7 +298,7 @@ function render(){
   $('#chips').innerHTML=['all',...topics].map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===S.topic}" style="--d:${t==='all'?'var(--ink)':col(t)[1]}"><i></i>${t==='all'?'All':esc(t)}</button>`).join('');
   $('#topicList').innerHTML=topics.map(t=>`<option value="${esc(t)}">`).join('');
   const q=S.q.toLowerCase();
-  const list=sorted().filter(p=>(S.topic==='all'||p.topic===S.topic)&&(!q||(p.title+' '+p.topic+' '+p.blurb+' '+(S.bodies[p.id]||'')).toLowerCase().includes(q)));
+  const list=sorted().filter(p=>(S.topic==='all'||p.topic===S.topic)&&(!q||(p.title+' '+p.topic+' '+p.blurb+' '+p.author+' '+(S.bodies[p.id]||'')).toLowerCase().includes(q)));
   $('#grid').innerHTML=list.map(card).join('');
   const em=$('#empty');
   if(list.length){em.hidden=true}else{
@@ -366,7 +369,7 @@ function openPost(p){
   const d=col(p.topic)[1],list=sorted(),i=list.findIndex(x=>x.id===p.id),pv=list[i-1],nx=list[i+1];
   const meta=p.kind==='pdf'?`<span>PDF${p.pages?' · '+p.pages+' pages':''}</span>`:`<span>Essay · ${mins(p)}</span>`;
   R.innerHTML=`<a class="back" href="#top">← All pieces</a><div class="rhead"><span class="tp" style="--d:${d}"><i></i>${esc(p.topic)}${p.sample?'<span class="smp">Sample</span>':''}</span><h1>${esc(p.title)}</h1>${p.blurb?`<p class="dek">${esc(p.blurb)}</p>`:''}</div>
-    <div class="rmeta">${meta}<span>${fmt(p.date)}</span><span class="acts">${p.kind==='pdf'?`<a class="btn" href="${esc(files(p).pdf)}" target="_blank" rel="noopener">Open PDF</a>`:''}${S.edit?'<button class="btn" type="button" id="edBtn">Edit</button><button class="btn" type="button" id="delBtn">Delete</button>':''}</span></div>
+    <div class="rmeta">${p.author?`<span>By <b style="color:var(--ink)">${esc(p.author)}</b></span>`:''}${meta}<span>Added ${fmt(p.date)}</span><span class="acts">${p.source?`<a class="btn" href="${esc(p.source)}" target="_blank" rel="noopener">Original ↗</a>`:''}${p.kind==='pdf'?`<a class="btn" href="${esc(files(p).pdf)}" target="_blank" rel="noopener">Open PDF</a>`:''}${S.edit?'<button class="btn" type="button" id="edBtn">Edit</button><button class="btn" type="button" id="delBtn">Delete</button>':''}</span></div>
     <div id="cf"></div><div id="body"></div>
     <nav class="more">${pv?`<a href="#${esc(pv.id)}"><small>Newer</small><b>${esc(pv.title)}</b></a>`:''}${nx?`<a class="nx" href="#${esc(nx.id)}"><small>Older</small><b>${esc(nx.title)}</b></a>`:''}</nav>`;
   const B=$('#body');
@@ -438,7 +441,7 @@ dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');se
 async function openForm(p){
   editing=p||null;file=null;msg('');
   $('#mTitle').textContent=p?'Edit this piece':'Add to your shelf';
-  $('#fTitle').value=p?p.title:'';$('#fTopic').value=p?p.topic:'';$('#fBlurb').value=p?p.blurb:'';$('#fBody').value='';
+  $('#fTitle').value=p?p.title:'';$('#fTopic').value=p?p.topic:'';$('#fBlurb').value=p?p.blurb:'';$('#fAuthor').value=p?p.author:'';$('#fSource').value=p?p.source:'';$('#fBody').value='';
   $('#dropT').textContent=p&&p.kind==='pdf'?'Drop a new PDF to replace the current one':'Drop a PDF here or click to choose';$('#dropS').textContent='The first page becomes the card cover.';
   setKind(p?p.kind:'essay');$('#seg').style.display=p?'none':'';
   $('#modal').hidden=false;$('#fTitle').focus();
@@ -458,14 +461,15 @@ async function thumbOf(buf){
 }
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();if(!S.edit)return;
-  const title=$('#fTitle').value.trim(),topic=$('#fTopic').value.trim()||'Notes',blurb=$('#fBlurb').value.trim(),body=$('#fBody').value;
+  const title=$('#fTitle').value.trim(),topic=$('#fTopic').value.trim()||'Notes',blurb=$('#fBlurb').value.trim(),body=$('#fBody').value,author=$('#fAuthor').value.trim(),source=$('#fSource').value.trim();
   if(!title){msg('Give it a title.',1);return}
   if(kind==='essay'&&!body.trim()){msg('Write something first.',1);return}
   if(kind==='pdf'&&!file&&!editing){msg('Choose a PDF.',1);return}
   const go=$('#fGo');go.disabled=true;
   try{
     const id=editing?editing.id:slug(title);
-    const item={id,kind,title,topic,blurb,date:editing?editing.date:today()};
+    if(source&&!/^https?:\/\//i.test(source)){msg('The original link must start with https://',1);go.disabled=false;return}
+    const item={id,kind,title,topic,blurb,author,source,date:editing?editing.date:today()};
     const f=files(item),changes=[];
     if(kind==='essay'){item.words=words(body);changes.push({path:f.md,content:body.replace(/\r/g,'')})}
     else{

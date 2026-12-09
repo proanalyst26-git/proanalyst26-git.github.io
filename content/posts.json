@@ -16,7 +16,9 @@
       "topic": "Life",
       "blurb": "The most important idea of the 21st century",
       "date": "2026-12-09",
-      "pages": 67
+      "pages": 67,
+      "author": "George Mack",
+      "source": "https://www.highagency.com/"
     },
     {
       "id": "the-multidisciplinary-approach-to-thinki-5s7j",
@@ -25,7 +27,8 @@
       "topic": "Life",
       "blurb": "Fundamental framework for life",
       "date": "2026-12-09",
-      "pages": 17
+      "pages": 17,
+      "author": "Peter Kaufman"
     }
   ]
 }
