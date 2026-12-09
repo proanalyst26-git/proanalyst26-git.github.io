@@ -49,6 +49,15 @@
       "date": "2026-11-30",
       "words": 90,
       "sample": true
+    },
+    {
+      "id": "the-meaning-of-life-according-to-einstei-3tk3",
+      "kind": "pdf",
+      "title": "The Meaning of Life, According to Einstein",
+      "topic": "Life",
+      "blurb": "The Meaning of Life, According to Einstein",
+      "date": "2026-12-09",
+      "pages": 3
     }
   ]
 }
