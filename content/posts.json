@@ -11,16 +11,6 @@
       "sample": true
     },
     {
-      "id": "price-is-a-promise",
-      "kind": "essay",
-      "title": "Price is a promise",
-      "topic": "Pricing",
-      "blurb": "A price is not a number you set. It is a statement about who you serve and what they can count on.",
-      "date": "2026-10-02",
-      "words": 218,
-      "sample": true
-    },
-    {
       "id": "elasticity-is-a-habit",
       "kind": "essay",
       "title": "Elasticity is a habit, not a number",
