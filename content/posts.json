@@ -1,16 +1,6 @@
 {
   "posts": [
     {
-      "id": "promo-depth-vs-frequency",
-      "kind": "pdf",
-      "title": "Promotion depth vs frequency",
-      "topic": "Econometrics",
-      "blurb": "A working note on separating event lift, the post-deal dip and reference-price erosion.",
-      "date": "2026-11-20",
-      "pages": 3,
-      "sample": true
-    },
-    {
       "id": "the-meaning-of-life-according-to-einstei-3tk3",
       "kind": "pdf",
       "title": "The Meaning of Life, According to Einstein",
