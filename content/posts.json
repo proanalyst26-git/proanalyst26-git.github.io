@@ -48,6 +48,15 @@
       "blurb": "The Meaning of Life, According to Einstein",
       "date": "2026-12-09",
       "pages": 3
+    },
+    {
+      "id": "high-agency-eygt",
+      "kind": "pdf",
+      "title": "High Agency",
+      "topic": "Life",
+      "blurb": "The most important idea of the 21st century",
+      "date": "2026-12-09",
+      "pages": 102
     }
   ]
 }
