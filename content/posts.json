@@ -1,15 +1,6 @@
 {
   "posts": [
     {
-      "id": "the-meaning-of-life-according-to-einstei-3tk3",
-      "kind": "pdf",
-      "title": "The Meaning of Life, According to Einstein",
-      "topic": "Life",
-      "blurb": "The Meaning of Life, According to Einstein",
-      "date": "2026-12-09",
-      "pages": 3
-    },
-    {
       "id": "high-agency-eygt",
       "kind": "pdf",
       "title": "High Agency",
@@ -29,6 +20,17 @@
       "date": "2026-12-09",
       "pages": 17,
       "author": "Peter Kaufman"
+    },
+    {
+      "id": "the-meaning-of-life-according-to-einstei-3tk3",
+      "kind": "pdf",
+      "title": "The Meaning of Life, According to Einstein",
+      "topic": "Life",
+      "blurb": "The Meaning of Life, According to Einstein",
+      "author": "Thomas Oppong⁠",
+      "source": "https://thomas-oppong.medium.com/the-meaning-of-life-according-to-einstein-has-nothing-to-do-with-you-1861f87d06ff",
+      "date": "2026-12-09",
+      "pages": 3
     }
   ]
 }
