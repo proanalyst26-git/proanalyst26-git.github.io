@@ -11,7 +11,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kushal · Essays</title>
+<title>Kushal Mehta · Essays</title>
 <meta name="claude:search" content="A personal shelf of essays and PDF papers laid out as a grid of stacked paper cards on a warm page, filtered by coloured topic chips. Visitors click a card to read an essay or page through a PDF in the browser. The owner can write new essays, upload PDFs and export the whole site as one file. It resembles a curated magazine story collection or year-in-stories page.">
 <meta name="description" content="Evergreen essays and papers on pricing, growth and building businesses.">
 <link data-k rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,9 +64,9 @@ button,input,textarea,select{font:inherit;color:inherit}
   <div class="owner" id="owner" hidden>
     <button class="btn pri" type="button" id="addBtn">+ Add</button>
   </div>
-  <a class="word" href="#top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 4 9h3l-4 6h14l-4-6h3z" fill="#2f6b52"/><rect x="9" y="15" width="2" height="4" fill="#1d4637"/></svg>Kushal</a>
+  <a class="word" href="#top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 4 9h3l-4 6h14l-4-6h3z" fill="#2f6b52"/><rect x="9" y="15" width="2" height="4" fill="#1d4637"/></svg>Kushal Mehta</a>
   <h1>Evergreen Fundamentals</h1>
-  <p>Most powerful essays & thoughts I've come across</p>
+  <p>Most powerful essays &amp; thoughts I've come across. To be read again &amp; again.</p>
   <div class="bar">
     <div id="chips" style="display:contents"></div>
     <label class="find"><span style="position:absolute;left:-9999px">Search</span><input id="find" type="search" placeholder="Search" autocomplete="off"></label>
@@ -155,7 +155,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .lnk:hover{color:var(--ink)}
 </style>
 <footer class="band foot" style="padding-block:26px">
-  <div class="in"><p>© Kushal. Written slowly, kept for good.</p><p><span id="status">No tracking, no cookies.</span> <button class="lnk" type="button" id="editLink">Edit</button></p></div>
+  <div class="in"><p>© Kushal Mehta. Credit to respective authors.</p><p><span id="status">No tracking, no cookies.</span> <button class="lnk" type="button" id="editLink">Edit</button></p></div>
 </footer>
 
 <style data-k>
@@ -385,11 +385,11 @@ function openPost(p){
       }catch(e){$('#cf').innerHTML='<div class="confirm">Could not delete: '+esc(e.message)+'</div>'}
     };
   };
-  document.title=p.title+' · Kushal';window.scrollTo(0,0);
+  document.title=p.title+' · Kushal Mehta';window.scrollTo(0,0);
 }
 function showShelf(h){
   openToken++;if(pageObs)pageObs.disconnect();
-  $('#readerWrap').hidden=true;$('#shelf').hidden=false;$('#top').hidden=false;document.title='Kushal · Essays';
+  $('#readerWrap').hidden=true;$('#shelf').hidden=false;$('#top').hidden=false;document.title='Kushal Mehta · Essays';
   if(h==='top'||!h)window.scrollTo(0,0);
 }
 function route(){const h=decodeURIComponent(location.hash.slice(1)),p=S.posts.find(x=>x.id===h);p?openPost(p):showShelf(h)}
