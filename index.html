@@ -24,7 +24,7 @@
    COLOUR warm paper ground, ink near-black, topic papers (butter, peach, sage, sky, lilac, rose), coral accent
    TYPE Newsreader for titles and reading (Georgia fallback), system sans for labels and controls
    LAYOUT centred masthead and topic chips, then a 2 to 3 column grid of cards; phone: one column */
-:root,:root[data-theme]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#1b1a17;--mute:#5f6368;--line:#e3e6ea;--grid:#f0f2f5;--acc:#d4492e;--soft:#f3f4f6}
+:root,:root[data-theme]{color-scheme:light;--bg:#f6f3ec;--card:#ffffff;--ink:#1f1d1a;--mute:#6b665d;--line:#e4ded2;--grid:#ece7dd;--acc:#d4492e;--soft:#efebe2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -279,18 +279,21 @@ const files=p=>({md:'content/essays/'+p.id+'.md',pdf:'pdfs/'+p.id+'.pdf',jpg:'th
 const sorted=()=>S.posts.slice().sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
 function art(p){
   let s=0;for(const c of p.id)s=(s*31+c.charCodeAt(0))%2147483647;s=s||7;const r=()=>(s=s*16807%2147483647)/2147483647;
-  const[c,d]=col(p.topic);let o=`<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="150" fill="${c}"/>`;
+  const[c,d]=paper(p);let o=`<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="150" fill="${c}"/>`;
   const cx=20+r()*80,cy=30+r()*60;
   for(let k=6;k>0;k--)o+=`<circle cx="${cx}" cy="${cy}" r="${k*16}" fill="none" stroke="${d}" stroke-width="${1+r()*2.5}" opacity="${.25+k*.08}"/>`;
   o+=`<circle cx="${cx}" cy="${cy}" r="10" fill="${d}"/>`;
   for(let k=0;k<4;k++){const y=100+k*12;o+=`<rect x="${10+r()*20}" y="${y}" width="${40+r()*60}" height="3" rx="1.5" fill="${d}" opacity=".55"/>`}
   return o+'</svg>';
 }
+const PAPER=[['#f5d469','#c99a12'],['#f3b596','#d4613b'],['#b7d3a4','#4f8f43'],['#a9c8e6','#3477b5'],['#cfbde9','#7d5cc4'],['#f0b7c8','#c4507a']];
+let PIDX=new Map();
+const paper=p=>PAPER[(PIDX.has(p.id)?PIDX.get(p.id):0)%PAPER.length];
 function card(p){
-  const[c,d]=col(p.topic);
+  const[c,d]=paper(p);
   const cover=p.kind==='pdf'?`<img src="${esc(files(p).jpg)}" alt="" loading="lazy" onerror="this.remove()">`:art(p);
   const kd=p.kind==='pdf'?`PDF · ${p.pages?p.pages+' pages':'paper'}`:`Essay · ${mins(p)}`,meta=p.author?`<b>${esc(p.author)}</b> · ${kd}`:`<b>${kd.split(' · ')[0]}</b> · ${kd.split(' · ')[1]} · ${fmt(p.date)}`;
-  return`<li><a class="card" href="#${esc(p.id)}" style="--c:${c};--d:${d}"><div class="sheet"></div><div class="cover">${cover}</div><div class="front"><span class="tp"><i></i>${esc(p.topic)}${p.sample?'<span class="smp">Sample</span>':''}</span><h3>${esc(p.title)}</h3><p class="bl">${esc(p.blurb)}</p><span class="ft">${meta}</span></div></a></li>`;
+  return`<li><a class="card" href="#${esc(p.id)}" style="--c:${c};--d:${d}"><div class="sheet"></div><div class="cover">${cover}</div><div class="front"><span class="tp" style="--d:${col(p.topic)[1]}"><i></i>${esc(p.topic)}${p.sample?'<span class="smp">Sample</span>':''}</span><h3>${esc(p.title)}</h3><p class="bl">${esc(p.blurb)}</p><span class="ft">${meta}</span></div></a></li>`;
 }
 function render(){
   const topics=[...new Set(sorted().map(p=>p.topic))];
@@ -299,6 +302,7 @@ function render(){
   $('#topicList').innerHTML=topics.map(t=>`<option value="${esc(t)}">`).join('');
   const q=S.q.toLowerCase();
   const list=sorted().filter(p=>(S.topic==='all'||p.topic===S.topic)&&(!q||(p.title+' '+p.topic+' '+p.blurb+' '+p.author+' '+(S.bodies[p.id]||'')).toLowerCase().includes(q)));
+  PIDX=new Map(sorted().slice().reverse().map((p,i)=>[p.id,i]));
   $('#grid').innerHTML=list.map(card).join('');
   const em=$('#empty');
   if(list.length){em.hidden=true}else{
