@@ -309,7 +309,7 @@ $('#find').addEventListener('input',e=>{S.q=e.target.value.trim();render()});
 
 /* GitHub API */
 async function gh(path,opt={}){
-  const r=await fetch('https://api.github.com/repos/'+REPO+'/'+path,{method:opt.method||'GET',cache:'no-store',
+  const r=await fetch('https://api.github.com/repos/'+REPO+(path?'/'+path:''),{method:opt.method||'GET',cache:'no-store',
     headers:Object.assign({Authorization:'Bearer '+S.token,Accept:opt.raw?'application/vnd.github.raw':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.body?{'Content-Type':'application/json'}:{}),
     body:opt.body?JSON.stringify(opt.body):undefined});
   if(!r.ok){let m='GitHub said '+r.status;try{const j=await r.json();if(j.message)m=j.message}catch(e){}const er=new Error(m);er.status=r.status;throw er}
