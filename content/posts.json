@@ -31,6 +31,17 @@
       "source": "https://thomas-oppong.medium.com/the-meaning-of-life-according-to-einstein-has-nothing-to-do-with-you-1861f87d06ff",
       "date": "2026-12-09",
       "pages": 3
+    },
+    {
+      "id": "the-psychology-of-human-misjudgment-a18y",
+      "kind": "pdf",
+      "title": "The Psychology of Human Misjudgment",
+      "topic": "Life",
+      "blurb": "psychology-based tendencies that, while generally useful, often mislead.",
+      "author": "Charlie Munger / Farnam Street",
+      "source": "https://fs.blog/great-talks/psychology-human-misjudgment/",
+      "date": "2026-12-09",
+      "pages": 63
     }
   ]
 }
