@@ -29,7 +29,7 @@ Unity
 
 Understanding these shortcuts and employing them in an ethical manner can significantly increase the chances that someone will be persuaded by your request.
 
-The First Universal Principle of Influence is Reciprocity
+## The First Universal Principle of Influence is **Reciprocity**
 Simply put, people are obliged to give back to others the form of a behavior, gift, or service that they have received first.
 
 If a friend invites you to their party, there’s an obligation for you to invite them to a future party you are hosting. If a colleague does you a favor, then you owe that colleague a favor. And in the context of a social obligation people are more likely to say yes to those who they owe.
