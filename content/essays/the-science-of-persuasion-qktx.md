@@ -42,8 +42,7 @@ Interestingly, if the gift is doubled and two mints are provided, tips don’t d
 
 So the key to using the Principle of Reciprocity is to be the first to give and to ensure that what you give is personalized and unexpected.
 
-Scarcity Icon
-The Second Universal Principle of Persuasion is Scarcity
+## The Second Universal Principle of Persuasion is Scarcity
 Simply put, people want more of those things they can have less of.
 
 When British Airways announced in 2003 that they would no longer be operating the twice daily London—New York Concorde flight because it had become uneconomical to run, sales the very next day took off.
@@ -52,8 +51,7 @@ Notice that nothing had changed about the Concorde itself. It certainly didn’t
 
 So when it comes to effectively persuading others using the Scarcity Principle, the science is clear. It’s not enough simply to tell people about the benefits they’ll gain if they choose your products and services. You’ll also need to point out what is unique about your proposition and what they stand to lose if they fail to consider your proposal.
 
-Authority Icon
-Our Third Principle of Influence is the Principle of Authority
+## Our Third Principle of Influence is the Principle of Authority
 This is the idea that people follow the lead of credible, knowledgeable experts.
 
 Physiotherapists, for example, are able to persuade more of their patients to comply with recommended exercise programs if they display their medical diplomas on the walls of their consulting rooms. People are more likely to give change for a parking meter to a complete stranger if that requester wears a uniform rather than casual clothes.
@@ -66,8 +64,7 @@ So, customers interested in letting a property were told “Lettings? Let me con
 
 The impact of this expert introduction led to a 20% rise in the number of appointments and a 15% increase in the number of signed contracts. Not bad for a small change in form from persuasion science that was both ethical and costless to implement.
 
-Consistency Icon
-The Next Principle is Consistency
+## The Next Principle is Consistency
 People like to be consistent with the things they have previously said or done.
 
 Consistency is activated by looking for, and asking for, small initial commitments that can be made. In one famous set of studies, researchers found rather unsurprisingly that very few people would be willing to erect an unsightly wooden board on their front lawn to support a Drive Safely campaign in their neighborhood.
@@ -78,8 +75,7 @@ So when seeking to influence using the consistency principle, the detective of i
 
 For example, one recent study reduced missed appointments at health centers by 18% simply by asking the patients rather than the staff to write down appointment details on the future appointment card.
 
-Liking Icon
-The Fifth Principle is the Principle of Liking
+## The Fifth Principle is the Principle of Liking
 People prefer to say yes to those that they like.
 
 But what causes one person to like another? Persuasion science tells us that there are three important factors. We like people who are similar to us, we like people who pay us compliments, and we like people who cooperate with us towards mutual goals.
@@ -92,8 +88,7 @@ A second group however, was told, “Before you begin negotiating, exchange some
 
 So to harness this powerful principle of liking, be sure to look for areas of similarity that you share with others and genuine compliments you can give before you get down to business.
 
-Consensus Icon
-The Sixth Principle is Social Proof
+## The Sixth Principle is Social Proof
 Especially when they are uncertain, people will look to the actions and behaviors of others to determine their own.
 
 You may have noticed that hotels often place a small card in bathrooms that attempt to persuade guests to reuse their towels and linens. Most do this by drawing a guest’s attention to the benefits that reuse can have on environmental protection. It turns out that this is a pretty effective strategy, leading to around 35% compliance. But could there be an even more effective way?
